@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Syncopate:wght@400;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a; /* Slate 900 */
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-premium {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-serif-premium {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-industrial {
+  font-family: 'Michroma', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.venbapack-brand {
+  font-family: 'Michroma', sans-serif;
+  font-weight: bold;
+  letter-spacing: -0.01em;
+  display: inline-block;
+  background: linear-gradient(to right, #2563eb, #4f46e5); /* blue-600 to indigo-600 */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.font-sync {
+  font-family: 'Syncopate', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9; /* Slate 100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6; /* Blue 500 */
+  border-radius: 5px;
+  background-image: linear-gradient(to bottom, #06b6d4, #3b82f6, #8b5cf6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; 
+}
+
+/* Text Selection */
+::selection {
+  background-color: #8b5cf6; /* Purple 500 */
+  color: #ffffff;
+}
+
+/* 3D Flip Card Styles */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Industry Card Hover Effect */
+.industry-card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.industry-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Floating Animation for Background Icons */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-15px) translateX(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+/* --- MOBILE RESPONSES (max-width: 768px) --- */
+@media screen and (max-width: 768px) {
+  /* Prevent horizontal scroll */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Typography Adjustments */
+  h1 { font-size: clamp(2.5rem, 8vw, 3.5rem) !important; line-height: 1.1 !important; }
+  h2 { font-size: clamp(2rem, 6vw, 2.5rem) !important; }
+  h3 { font-size: 1.5rem !important; }
+  p { font-size: 1rem !important; line-height: 1.6 !important; }
+
+  /* Hero Sections */
+  .h-screen { 
+    height: auto !important; 
+    min-height: 90vh !important; 
+    padding-top: 5rem !important; 
+    padding-bottom: 4rem !important; 
+  }
+  
+  .min-h-\[700px\] { min-height: 600px !important; }
+
+  /* Spacing & Layout */
+  .px-\[3\%\] { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .p-12, .p-16, .p-20 { padding: 1.5rem !important; }
+  .py-20, .py-24, .py-32 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  
+  /* Section Title Centering */
+  
+  /* Fix for Contact Hero Content Position */
+  .relative.z-20.flex.items-center.justify-end { 
+    justify-content: center !important; 
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* Navbar Adjustments */
+  .h-\[70px\] { height: 65px !important; }
+  .h-\[66px\] { height: 55px !important; }
+  
+  /* Border Radius for Mobile */
+  .rounded-\[32px\], .rounded-\[28px\], .rounded-\[24px\] { border-radius: 20px !important; }
+
+  /* Industry & Product Cards */
+  .min-h-\[600px\], .min-h-\[500px\] { min-height: auto !important; }
+  .h-\[300px\] { height: 250px !important; }
+  
+  /* Contact Page Specifics */
+  .h-\[60vh\], .h-\[75vh\] { height: auto !important; min-height: 400px !important; padding: 4rem 1rem !important; }
+  .bg-white\/10.backdrop-blur-\[2px\] { background-color: rgba(255, 255, 255, 0.8) !important; padding: 2rem 1rem !important; }
+
+  /* Responsive Images */
+  img { max-width: 100%; height: auto !important; }
+  
+  /* Flex/Grid Column Gaps */
+  .gap-16, .gap-12, .gap-8 { gap: 1.5rem !important; }
+}
+
+/* Extra Small Screens */
+@media screen and (max-width: 480px) {
+  h1 { font-size: 2.2rem !important; }
+  .p-8 { padding: 1rem !important; }
+}
