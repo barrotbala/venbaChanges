@@ -218,12 +218,14 @@ const Industries = () => {
                                 </div>
 
                                 {/* GET A QUOTE BUTTON */}
-                                <button
-                                    onClick={() => handleOpenModal(ind.title)}
-                                    className="px-8 py-3.5 bg-[#1E73FF] text-white rounded-xl font-bold hover:bg-[#0B1C2D] transition-colors shadow-lg active:scale-95 flex items-center justify-center"
-                                >
-                                    Get a Quote
-                                </button>
+                                <div className="flex justify-center w-full">
+                                    <button
+                                        onClick={() => handleOpenModal(ind.title)}
+                                        className="px-8 py-3.5 bg-[#1E73FF] text-white rounded-xl font-bold hover:bg-[#0B1C2D] transition-colors shadow-lg active:scale-95 flex items-center justify-center"
+                                    >
+                                        Get a Quote
+                                    </button>
+                                </div>
                             </div>
                         </motion.div>
                     );
@@ -245,6 +247,7 @@ const Industries = () => {
                     <div className="flex justify-center">
                         <Link
                             to="/contact"
+                            state={{ scrollTo: "send-message" }}
                             className="px-12 py-5 bg-blue-600 hover:bg-blue-500 rounded-full font-black text-sm uppercase tracking-widest transition-all shadow-xl shadow-blue-900/20 text-center text-white"
                         >
                             Contact Us Now

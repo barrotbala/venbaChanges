@@ -5,8 +5,10 @@ import React, { useState } from 'react';
 import CorrugatedImg from '../assets/corrugated.jpg';
 import WhatWeDoBg from '../assets/Quality3d.jpg';
 import AboutPremiumImg from '../assets/about_premium.png';
+import QuoteModal from './QuoteModal';
 
 const About = () => {
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const testimonials = [
     {
       name: "Lakshmi Industries",
@@ -305,7 +307,7 @@ const About = () => {
       {/* WHY CHOOSE US — REPLACED TRANSPORT SECTION */}
       <section className="w-full min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center py-16 relative overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-6 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
 
             {/* Left Side: Warehouse Image */}
             <motion.div
@@ -483,12 +485,12 @@ const About = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-              <Link
-                to="/contact"
+              <button
+                onClick={() => setIsQuoteModalOpen(true)}
                 className="w-full sm:w-auto px-10 py-4 bg-[#1E73FF] text-white rounded-full font-semibold hover:bg-[#1557CC] transition-all shadow-lg flex items-center justify-center gap-3 group"
               >
                 Get a Quote <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              </button>
 
               <Link
                 to="/products"
@@ -501,6 +503,11 @@ const About = () => {
         </div>
       </section>
 
+      {/* Global Quote Modal added here */}
+      <QuoteModal
+        isOpen={isQuoteModalOpen}
+        onClose={() => setIsQuoteModalOpen(false)}
+      />
     </div>
   );
 };

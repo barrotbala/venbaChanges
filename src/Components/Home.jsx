@@ -53,7 +53,7 @@ const QualitySealIcon = () => (
     <circle cx="50" cy="50" r="30" fill="white" stroke="#3B82F6" strokeWidth="1" strokeOpacity="0.2" />
     <path d="M40 45 L50 35 L60 45 L60 65 L40 65 Z" fill="#3B82F6" fillOpacity="0.1" />
     <path d="M42 55 L48 61 L58 49" fill="none" stroke="#3B82F6" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    <text x="50" y="78" fontFamily="sans-serif" fontSize="8" fontWeight="bold" fill="#1E293B" textAnchor="middle" letterSpacing="1">DURABILITY</text>
+    <text x="50" y="78" fontFamily="sans-serif" fontSize="6.5" fontWeight="bold" fill="#1E293B" textAnchor="middle" letterSpacing="0.5">DURABILITY</text>
   </svg>
 );
 
@@ -191,13 +191,13 @@ const Home = () => {
       {/* --- HERO SECTION --- */}
       <div
         ref={heroRef}
-        className="relative w-full h-[65vh] md:h-[75vh] lg:h-[85vh] flex flex-col items-center justify-end text-center overflow-hidden bg-[#0f172a]"
+        className="relative w-full h-[80vh] md:h-[90vh] lg:h-screen flex flex-col items-center justify-end text-center overflow-hidden bg-[#0f172a]"
       >
         <img
           src={CleanHeroBg}
           alt="VenbaPack Warehouse"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: '50% 20%' }}
+          style={{ objectPosition: 'top' }}
         />
 
         {/* No Overlay - Full Brightness */}
@@ -235,7 +235,7 @@ const Home = () => {
             className="text-center mb-10"
           >
             <h2 className="text-4xl lg:text-5xl font-black uppercase tracking-tight mb-2">
-              <span className="text-slate-900">VenbaPack</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Industrries</span>
+              <span className="venbapack-brand text-[2.5rem] lg:text-[3.5rem] leading-none mb-2 pb-1">VenbaPack Industrries</span>
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-[#1E90FF] to-slate-400 mx-auto rounded-full mt-4" />
           </motion.div>
@@ -269,7 +269,7 @@ const Home = () => {
 
                   <div className="space-y-4 text-slate-700 text-[1.158rem] leading-relaxed font-medium">
                     <p>
-                      <span className="font-bold"><span className="text-slate-900">VenbaPack</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Industrries</span></span> — With over a decade of expertise, we have established ourselves as a premier provider of high-quality, reliable, and sustainable packaging solutions. Operating from our state-of-the-art manufacturing facility, we serve a global clientele with precision-engineered corrugated packaging and industrial-strength materials.
+                      <span className="venbapack-brand text-xl pr-1">VenbaPack Industrries</span> — With over a decade of expertise, we have established ourselves as a premier provider of high-quality, reliable, and sustainable packaging solutions. Operating from our state-of-the-art manufacturing facility, we serve a global clientele with precision-engineered corrugated packaging and industrial-strength materials.
                     </p>
 
                     <p>
