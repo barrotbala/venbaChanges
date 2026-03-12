@@ -3,7 +3,6 @@ import { ArrowRight, Box, Truck, Ship, X, CheckCircle2, ChevronDown } from "luci
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from 'framer-motion';
 import QuoteModal from './QuoteModal';
-import PackageImage from '../assets/package.jpg';
 
 const Products = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -14,55 +13,55 @@ const Products = () => {
       id: "corrugated-boxes",
       title: "Corrugated Boxes",
       desc: "Heavy-duty corrugated boxes engineered for maximum stacking strength and superior crush resistance. Designed for industrial shipping and warehouse storage, these boxes provide reliable protection for every delivery, ensuring your products remain secure throughout the entire supply chain journey.",
-      img: "/outcorugated.png",
+      img: "/assets/outcorugated.png",
     },
     {
       id: "corrugated-rolls",
       title: "Corrugated Rolls & Sheets",
       desc: "Shock-absorbing rolls and sheets provide versatile cushioning for irregular items and fragile components. These premium materials protect against vibrations, impacts, and scratches during industrial transit, offering flexible wrapping solutions that conform to any product shape or size requirement.",
-      img: "/rollsout.png",
+      img: "/assets/rollsout.png",
     },
     {
       id: "die-cut",
       title: "Die Cut Boxes",
       desc: "Precision die-cut packaging for products requiring an exact fit and custom dimensions. These innovative tape-free solutions offer professional aesthetics with rugged industrial-grade protection, featuring easy assembly designs that reduce packaging time while maintaining structural integrity and brand presentation excellence.",
-      img: "/die_cutout.png",
+      img: "/assets/die_cutout.png",
     },
     {
       id: "pp-woven-sacks",
       title: "PP Woven Sacks",
       desc: "Durable and high-strength Polypropylene (PP) woven sacks engineered for bulk packaging of industrial, agricultural, and construction materials. These moisture-resistant and tear-proof bags offer superior weight capacity and reliable protection, making them ideal for long-duration storage and global shipping demands.",
-      img: "/left_right_hd_cropped.jpg",
+      img: "/assets/left_right_hd_cropped.jpg",
     },
     {
       id: "gum-tapes",
       title: "Gum Tapes",
       desc: "Advanced adhesive gum tapes create permanent, tamper-evident bonds on corrugated surfaces for maximum security. These professional-grade tapes provide essential moisture protection for global shipping operations, featuring water-activated adhesive technology that penetrates box fibers to create an unbreakable seal resistant to temperature fluctuations.",
-      img: "/gumtapeout.png",
+      img: "/assets/gumtapeout.png",
     },
     {
       id: "box-straps",
       title: "Box Strapping Roll",
       desc: "High-tensile box straps for secure bundling of heavy export loads and consolidated shipments. Manufactured from superior polyester with exceptional break strength, they ensure stable and unified cargo during handling, featuring weather-resistant properties and consistent tension retention that prevents load shifting throughout international transit.",
-      img: "/6.jpeg",
+      img: "/assets/6.jpeg",
     },
     {
       id: "strapping-tools",
       title: "Strapping Tools",
       desc: "Ergonomic strapping tools optimized for high-speed industrial operations and repetitive packaging tasks. These durable professional tools allow for consistent tensioning and secure sealing with minimal effort, reducing operator fatigue while increasing productivity through precision-engineered mechanisms designed for thousands of reliable cycles.",
-      img: "/toolsboxx.png",
+      img: "/assets/1.jpeg",
     },
     {
       id: "stitching-ropes",
       title: "PP Stitching Ropes",
       desc: "Premium nylon and cotton ropes for reliable bundle security and traditional packaging methods. These high-strength solutions ensure tight closures during long-distance industrial transport, offering excellent knot retention and abrasion resistance that withstands rough handling while maintaining bundle integrity across diverse shipping conditions.",
-      img: "/8.jpeg",
+      img: "/assets/8.jpeg",
     },
     {
       id: "box-strapping-tools",
       title: "Box Strapping Clip",
       desc: "High-performance box strapping tools designed for fast, secure, and efficient packaging operations. These tools provide consistent tensioning and sealing for polypropylene and polyester straps, ensuring strong load stability, reduced manual effort, and improved productivity in industrial and warehouse applications.",
-      img: "/7.jpeg",
+      img: "/assets/7.jpeg",
     },
   ];
 
@@ -75,14 +74,18 @@ const Products = () => {
     <div className="bg-white min-h-screen text-slate-900 pb-12 font-sans overflow-x-hidden">
 
       {/* HERO BANNER */}
-      <section className="relative w-full h-[70vh] md:h-[75vh] lg:h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={PackageImage}
-            alt="VenbaPack Product Solutions"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/35" />
+      <section className="relative w-full h-[70vh] sm:h-[70vh] md:h-[60vh] lg:h-[80vh] flex items-center justify-center overflow-hidden bg-slate-900">
+        {/* Responsive Background Wrapper */}
+        <div
+          className="absolute inset-0 w-full h-full z-0 pointer-events-none"
+          style={{
+            backgroundImage: `url("/assets/products_hero_banner.png")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        >
+          {/* Dark overlay hidden on mobile */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent hidden md:block" />
         </div>
 
         <motion.div
@@ -99,7 +102,7 @@ const Products = () => {
       </section>
 
       {/* PRODUCTS GRID SECTION */}
-      <section className="bg-white py-[60px] px-4 md:px-[2%] relative overflow-hidden">
+      <section className="bg-white py-[40px] md:py-[60px] px-4 md:px-[2%] relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#F0F7FF] via-white to-[#F0F7FF] opacity-70" />
           <img
@@ -138,11 +141,11 @@ const Products = () => {
                 transition={{ duration: 0.5 }}
                 className="w-full bg-white rounded-[16px] shadow-[0px_4px_12px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col group hover:shadow-[0px_10px_30px_rgba(0,0,0,0.12)] transition-all duration-500 border border-slate-100"
               >
-                <div className="h-[225px] w-full overflow-hidden shrink-0">
+                <div className="h-[180px] md:h-[225px] w-full overflow-hidden shrink-0">
                   <img
                     src={prod.img}
                     alt={prod.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full !h-full object-cover bg-slate-50 group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
 
@@ -190,10 +193,10 @@ const Products = () => {
           <div className="absolute inset-x-0 bottom-0 h-[100px] bg-gradient-to-t from-white/40 to-transparent pointer-events-none" />
 
           {/* LEFT SIDE — IMAGE CONTAINER (50%) */}
-          <div className="w-full lg:w-1/2 relative min-h-[350px] lg:min-h-[450px] flex items-center justify-center p-6 md:p-12 z-10">
+          <div className="w-full lg:w-1/2 relative min-h-[250px] md:min-h-[350px] lg:min-h-[450px] flex items-center justify-center p-6 md:p-12 z-10">
             <div className="relative w-full h-full rounded-[24px] overflow-hidden shadow-[0px_20px_45px_rgba(30,115,255,0.1)] border border-white/80">
               <img
-                src="/mapinconatiner.jpg"
+                src="/assets/mapinconatiner.jpg"
                 alt="Global Logistics & Trade Map"
                 className="w-full h-full object-cover"
               />
@@ -202,7 +205,7 @@ const Products = () => {
           </div>
 
           {/* RIGHT SIDE — TEXT CONTAINER (50%) */}
-          <div className="w-full lg:w-1/2 p-8 md:p-14 lg:p-20 flex flex-col justify-center relative z-10">
+          <div className="w-full lg:w-1/2 p-6 md:p-14 lg:p-20 flex flex-col justify-center relative z-10">
             <div>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-black leading-tight mb-8 text-slate-800 font-premium tracking-tight uppercase">
                 We import premium raw materials
@@ -213,9 +216,9 @@ const Products = () => {
                   The Importer Exporter Code (IEC) is a key business identification number mandatory for exports or imports. No person shall make any import or export except under an IEC Number granted by the Directorate General of Foreign Trade (DGFT). This 10-digit code is essential for businesses engaged in international trade, as it facilitates seamless transactions and compliance with global trade regulations. The IEC is required for customs clearance, foreign exchange transactions, and availing export incentives.
                 </p>
 
-                <div className="pt-8 flex items-center gap-4">
-                  <div className="w-16 h-[2.5px] bg-blue-500/30 rounded-full" />
-                  <span className="text-[11px] uppercase tracking-[0.4em] font-black text-blue-600/70">Global Logistics Excellence</span>
+                <div className="pt-8 flex items-center gap-2 md:gap-4 flex-nowrap w-full overflow-hidden">
+                  <div className="w-6 md:w-16 h-[2.5px] bg-blue-500/30 rounded-full shrink-0" />
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] md:tracking-[0.4em] font-black text-blue-600/70 shrink-0 whitespace-nowrap truncate tracking-tighter">Global Logistics Excellence</span>
                 </div>
               </div>
             </div>

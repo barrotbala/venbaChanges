@@ -5,17 +5,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 
 // Asset Imports
-import TextileImg from '../assets/Textileindustrty.jpg';
-import AgriImg from '../assets/Agri_industry.jpg';
-import FMCGImg from '../assets/FMCG.jpg';
-import FMDGImg from '../assets/FMDG.jpg';
-import ElectricalImg from '../assets/Electronics .jpg';
-import CorrugatedImg from '../assets/corrugated.jpg';
-import RolledBoxImg from '../assets/Rolledbox.jpg';
-import DieCutImg from '../assets/Die_Cut.jpg';
-import AccessoryImg from '../assets/BoxesAccesarieos.jpg';
-import MenuBg from '../assets/mainbackside.jpg';
-import FinalLogo from '../assets/final_logo.jpeg';
+const TextileImg = '/assets/Textileindustrty.jpg';
+const AgriImg = '/assets/Agri_industry.jpg';
+const FMCGImg = '/assets/FMCG.jpg';
+const FMDGImg = '/assets/FMDG.jpg';
+const ElectricalImg = '/assets/Electronics .jpg';
+const CorrugatedImg = '/assets/corrugated.jpg';
+const RolledBoxImg = '/assets/Rolledbox.jpg';
+const DieCutImg = '/assets/Die_Cut.jpg';
+const AccessoryImg = '/assets/BoxesAccesarieos.jpg';
+const MenuBg = '/assets/mainbackside.jpg';
+const FinalLogo = '/assets/final_logo.jpeg';
 
 // --- TOP BAR COMPONENT ---
 const TopBar = () => {
@@ -25,13 +25,13 @@ const TopBar = () => {
 
         {/* Right Side: Contact Info */}
         <div className="flex items-center gap-4 md:gap-6 text-[#00008B] shrink-0 font-premium text-[15px] md:text-[16px] tracking-wide font-medium">
-          <a href="tel:+916374041209" className="flex items-center gap-2 hover:text-blue-600 transition-colors">
-            <Phone className="w-4 h-4 text-[#00008B]" />
-            <span className="hidden xs:inline text-[#00008B]">+91 63740 41209</span>
+          <a href="tel:+916374041209" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
+            <Phone className="w-5 h-5 md:w-5 md:h-5 text-[#00008B]" />
+            <span className="text-[14px] sm:text-base font-bold sm:font-medium text-[#00008B]">+91 63740 41209</span>
           </a>
-          <a href="mailto:getpack@venbapack.com" className="flex items-center gap-2 hover:text-blue-600 transition-colors">
-            <Mail className="w-4 h-4 text-[#00008B]" />
-            <span className="lowercase text-[#00008B] hidden sm:inline">getpack@venbapack.com</span>
+          <a href="mailto:getpack@venbapack.com" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
+            <Mail className="w-5 h-5 md:w-5 md:h-5 text-[#00008B]" />
+            <span className="lowercase text-[#00008B] hidden sm:inline text-[14px] md:text-base">getpack@venbapack.com</span>
           </a>
         </div>
       </div>
@@ -79,14 +79,14 @@ const Navbar = () => {
       <TopBar />
       <nav className="bg-white border-b border-slate-100 shadow-sm relative z-40">
         <div className="w-full">
-          <div className="flex items-center justify-between h-[70px] px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-[60px] md:h-[70px] px-4 flex-1">
 
             {/* LOGO */}
-            <Link to="/" className="flex-shrink-0 flex items-center justify-start bg-white">
+            <Link to="/" className="flex-shrink-0 flex items-center justify-start bg-white max-w-[180px] sm:max-w-[200px] md:max-w-[250px]">
               <img
-                src="/VenbaPack_MainLogo.png"
+                src="/assets/VenbaPack_MainLogo.png"
                 alt="Venbapack Logo"
-                className="h-[66px] w-auto object-contain brightness-105 contrast-110 saturate-110"
+                className="max-h-[57px] sm:max-h-[50px] md:max-h-[66px] w-auto object-contain brightness-105 contrast-110 saturate-110 logooo"
               />
             </Link>
 
@@ -178,9 +178,9 @@ const Navbar = () => {
             <div className="lg:hidden flex items-center">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-xl text-slate-700 hover:text-[#1E90FF] transition-colors bg-slate-50 border border-slate-100"
+                className="p-1.5 rounded-xl text-slate-700 hover:text-[#1E90FF] transition-colors bg-slate-50 border border-slate-100"
               >
-                {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+                {isOpen ? <X className="w-10 h-10" /> : <Menu className="w-10 h-10" />}
               </button>
             </div>
 
@@ -195,7 +195,7 @@ const Navbar = () => {
               animate={{ opacity: 1, height: 'auto', y: 0 }}
               exit={{ opacity: 0, height: 0, y: -10 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="lg:hidden bg-white border-t border-slate-50 overflow-hidden shadow-xl"
+              className="lg:hidden bg-white border-t border-slate-50 shadow-xl overflow-y-auto max-h-[calc(100vh-60px)]"
             >
               <div className="px-6 py-8 space-y-4">
                 {menuItems.map((item) => (
@@ -225,6 +225,16 @@ const Navbar = () => {
                                   onClick={() => {
                                     setIsOpen(false);
                                     setActiveDropdown(null);
+                                    setTimeout(() => {
+                                      const hashStr = sub.path.split('#')[1];
+                                      if (hashStr) {
+                                        const el = document.getElementById(hashStr);
+                                        if (el) {
+                                          const y = el.getBoundingClientRect().top + window.scrollY - 100;
+                                          window.scrollTo({ top: y, behavior: 'smooth' });
+                                        }
+                                      }
+                                    }, 150);
                                   }}
                                   className="flex items-center gap-3 py-2 text-slate-600 font-semibold"
                                 >

@@ -1,16 +1,42 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Phone, Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import ContactHeroImg from '../assets/contactpage.jpg';
-import PhoneContactImg from '../assets/phone contact.jpeg';
+import ReCAPTCHA from "react-google-recaptcha";
+
+const ContactHeroImg = '/assets/contactpage.jpg';
+const PhoneContactImg = '/assets/phone contact.jpeg';
 
 const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [cooldownTime, setCooldownTime] = useState(0);
+  const recaptchaRef = useRef(null);
   const location = useLocation();
 
+  // Check for cooldown on mount
+  useEffect(() => {
+    const lastSubmit = localStorage.getItem('venba_contact_last_submit');
+    if (lastSubmit) {
+      const timeElapsed = Math.floor((Date.now() - parseInt(lastSubmit)) / 1000);
+      if (timeElapsed < 30) {
+        setCooldownTime(30 - timeElapsed);
+      }
+    }
+  }, []);
+
+  // Cooldown countdown timer
+  useEffect(() => {
+    let timer;
+    if (cooldownTime > 0) {
+      timer = setInterval(() => {
+        setCooldownTime(prev => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [cooldownTime]);
   useEffect(() => {
     if (location.state?.scrollTo) {
       setTimeout(() => {
@@ -22,14 +48,79 @@ const Contact = () => {
     }
   }, [location]);
 
+  const validateInput = (value, type, maxLength) => {
+    if (!value) return false;
+    const trimmed = value.trim();
+    if (trimmed.length > maxLength) return false;
+
+    // Prevent script tags or basic HTML injection
+    if (/<[^>]*>?/gm.test(trimmed)) return false;
+
+    if (type === 'email') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(trimmed);
+    }
+    if (type === 'phone') {
+      const phoneRegex = /^\d{10}$/;
+      return phoneRegex.test(trimmed);
+    }
+    return true;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (cooldownTime > 0) {
+      setErrorMessage(`Please wait ${cooldownTime} seconds before submitting again.`);
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage("");
     const formData = new FormData(e.target);
 
+    // 1. Strict Validation
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+    const email = formData.get("email");
+    const message = formData.get("message");
+    const honey = formData.get("_honey");
+
+    if (honey) {
+      // Honeypot triggered, fail silently to confuse bots
+      setIsSubmitting(false);
+      return;
+    }
+    if (!validateInput(name, 'text', 50)) {
+      setErrorMessage("Invalid name format or length exceeded (Max 50 chars). No HTML allowed.");
+      setIsSubmitting(false);
+      return;
+    }
+    if (!validateInput(phone, 'phone', 10)) {
+      setErrorMessage("Invalid phone number. Must be exactly 10 digits.");
+      setIsSubmitting(false);
+      return;
+    }
+    if (!validateInput(email, 'email', 100)) {
+      setErrorMessage("Invalid email format or length exceeded (Max 100 chars).");
+      setIsSubmitting(false);
+      return;
+    }
+    if (message && !validateInput(message, 'text', 500)) {
+      setErrorMessage("Message contains invalid characters or exceeds 500 characters.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    // 2. reCAPTCHA Validation
+    if (!recaptchaToken) {
+      setErrorMessage("Please complete the reCAPTCHA verification.");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch("https://formsubmit.co/ajax/srid52863@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/getpack@venbapack.com", {
         method: "POST",
         body: formData,
         headers: {
@@ -40,14 +131,28 @@ const Contact = () => {
       if (response.ok) {
         setIsSubmitted(true);
         e.target.reset();
+        setRecaptchaToken("");
+        if (recaptchaRef.current) recaptchaRef.current.reset();
+
+        // Set cooldown timer
+        localStorage.setItem('venba_contact_last_submit', Date.now().toString());
+        setCooldownTime(30);
       } else {
-        setErrorMessage("Something went wrong. Please try again.");
+        // Generic error message
+        setErrorMessage("Something went wrong processing your request. Please try again later.");
       }
     } catch (error) {
-      console.error("Error:", error);
-      setErrorMessage("Error sending message. Please check your connection.");
+      console.error("Submission error suppressed for security reasons");
+      setErrorMessage("Error sending message. Please check your network connection and try again.");
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const onRecaptchaChange = (value) => {
+    setRecaptchaToken(value);
+    if (errorMessage && errorMessage.includes("reCAPTCHA")) {
+      setErrorMessage("");
     }
   };
 
@@ -78,28 +183,25 @@ const Contact = () => {
       </div>
 
       {/* HERO BANNER SECTION - FULL WIDTH SINGLE CONTAINER */}
-      <section className="relative w-full h-[60vh] md:h-[75vh] flex items-center justify-center overflow-hidden bg-white border-b border-slate-100 shadow-xl">
+      <section className="relative w-full h-[70vh] md:h-[75vh] flex items-center justify-center overflow-hidden bg-white border-b border-slate-100 shadow-xl">
 
         {/* Full Image Background Container */}
         <div className="absolute inset-0 z-0 bg-white">
           <div
-            className="w-full h-full"
+            className="w-full h-full bg-contain md:bg-contain bg-top md:bg-[15%_center] bg-no-repeat"
             style={{
-              backgroundImage: `url("/mainconatct phn.png")`,
-              backgroundSize: 'contain',
-              backgroundPosition: '15% center',
-              backgroundRepeat: 'no-repeat'
+              backgroundImage: `url("/assets/mainconatct phn.png")`
             }}
           />
         </div>
 
         {/* Layered Content Overlay - Positioned for clarity */}
-        <div className="w-full h-full relative z-20 flex items-center justify-end px-6 md:px-12 lg:px-24">
+        <div className="w-full h-full relative z-20 flex items-end md:items-center justify-center md:justify-end px-6 md:px-12 lg:px-24 pb-12 md:pb-0">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-xl text-right flex flex-col items-end bg-white/10 backdrop-blur-[2px] p-6 rounded-2xl"
+            className="max-w-xl text-center md:text-right flex flex-col items-center md:items-end bg-transparent md:bg-white/10 backdrop-blur-none md:backdrop-blur-[4px] p-6 rounded-2xl"
           >
             {/* Main Title with shadow for readability if overlapping */}
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 mb-4 uppercase tracking-tighter font-premium leading-[0.9] drop-shadow-sm">
@@ -114,7 +216,7 @@ const Contact = () => {
               className="h-[4px] bg-[#D4AF37] rounded-full shadow-lg shadow-yellow-600/10 mb-6"
             />
 
-            <p className="text-slate-800 text-base md:text-lg font-bold leading-relaxed font-premium text-right max-w-md drop-shadow-sm">
+            <p className="text-slate-800 text-[15px] md:text-lg font-bold leading-relaxed font-premium text-center md:text-right max-w-md drop-shadow-sm">
               Explore industrial packaging with our
               global engineering team. We provide high-performance
               solutions tailored to your supply chain requirements.
@@ -143,7 +245,7 @@ const Contact = () => {
                 {/* HQ */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 shrink-0 rounded-full overflow-hidden shadow-sm border border-slate-100">
-                    <img src="/mapinconatiner.jpg" alt="HQ" className="w-full h-full object-cover" />
+                    <img src="/assets/mapinconatiner.jpg" alt="HQ" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h4 className="text-lg font-bold text-slate-900 mb-1">Our HQ</h4>
@@ -166,7 +268,7 @@ const Contact = () => {
                 {/* Email */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 shrink-0 rounded-full overflow-hidden shadow-sm border border-slate-100">
-                    <img src="/mail.jpg" alt="Email" className="w-full h-full object-cover" />
+                    <img src="/assets/mail.jpg" alt="Email" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <h4 className="text-lg font-bold text-slate-900 mb-1">Email</h4>
@@ -239,7 +341,7 @@ const Contact = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  action="https://formsubmit.co/srid52863@gmail.com"
+                  action="https://formsubmit.co/getpack@venbapack.com"
                   method="POST"
                   onSubmit={handleSubmit}
                   className="space-y-6"
@@ -252,25 +354,35 @@ const Contact = () => {
                   {/* Name Field */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wider ml-1">Name <span className="text-red-500">*</span></label>
-                    <input type="text" name="name" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="Your Name" required disabled={isSubmitting} />
+                    <input type="text" name="name" maxLength="50" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="Your Name" required disabled={isSubmitting || cooldownTime > 0} />
                   </div>
 
                   {/* Phone Field */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wider ml-1">Phone Number <span className="text-red-500">*</span></label>
-                    <input type="tel" name="phone" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="Your Phone Number" required disabled={isSubmitting} />
+                    <input type="tel" name="phone" maxLength="10" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="10 Digit Mobile Number" required disabled={isSubmitting || cooldownTime > 0} />
                   </div>
 
                   {/* Email Field */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wider ml-1">Email <span className="text-red-500">*</span></label>
-                    <input type="email" name="email" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="your@email.com" required disabled={isSubmitting} />
+                    <input type="email" name="email" maxLength="100" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400" placeholder="your@email.com" required disabled={isSubmitting || cooldownTime > 0} />
                   </div>
 
                   {/* Message Field */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 uppercase tracking-wider ml-1">Message</label>
-                    <textarea name="message" rows="5" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400 resize-none" placeholder="Tell us about your requirements..." required disabled={isSubmitting}></textarea>
+                    <textarea name="message" maxLength="500" rows="5" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-900 text-sm font-medium placeholder:text-slate-400 resize-none" placeholder="Tell us about your requirements... (Max 500 chars)" required disabled={isSubmitting || cooldownTime > 0}></textarea>
+                  </div>
+
+                  {/* Anti-spam reCAPTCHA */}
+                  <div className="pt-2">
+                    <ReCAPTCHA
+                      ref={recaptchaRef}
+                      sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" // Google reCAPTCHA v2 Test Key
+                      onChange={onRecaptchaChange}
+                      theme="light"
+                    />
                   </div>
 
                   {errorMessage && (
@@ -282,10 +394,10 @@ const Contact = () => {
 
                   <motion.button
                     type="submit"
-                    disabled={isSubmitting}
-                    whileHover={!isSubmitting ? { scale: 1.02, boxShadow: "0 20px 30px -10px rgba(59, 130, 246, 0.4)" } : {}}
-                    whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                    className={`w-full font-bold py-4 rounded-xl text-base shadow-lg transition-all uppercase tracking-widest mt-2 flex items-center justify-center gap-2 ${isSubmitting
+                    disabled={isSubmitting || cooldownTime > 0}
+                    whileHover={(!isSubmitting && cooldownTime === 0) ? { scale: 1.02, boxShadow: "0 20px 30px -10px rgba(59, 130, 246, 0.4)" } : {}}
+                    whileTap={(!isSubmitting && cooldownTime === 0) ? { scale: 0.98 } : {}}
+                    className={`w-full font-bold py-4 rounded-xl text-base shadow-lg transition-all uppercase tracking-widest mt-2 flex items-center justify-center gap-2 ${(isSubmitting || cooldownTime > 0)
                       ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
                       : 'bg-gradient-to-r from-[#1E73FF] to-[#0B1C2D] text-white hover:brightness-110 cursor-pointer'
                       }`}
@@ -298,6 +410,8 @@ const Contact = () => {
                         </svg>
                         Sending...
                       </>
+                    ) : cooldownTime > 0 ? (
+                      `Wait ${cooldownTime}s`
                     ) : (
                       "Get in Touch"
                     )}

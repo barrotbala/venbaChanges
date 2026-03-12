@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, ChevronDown } from "lucide-react";
+import ReCAPTCHA from "react-google-recaptcha";
 
 const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly = true }) => {
     const [formData, setFormData] = useState({
@@ -16,28 +17,71 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
     const [errors, setErrors] = useState({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [recaptchaToken, setRecaptchaToken] = useState("");
+    const [cooldownTime, setCooldownTime] = useState(0);
+    const recaptchaRef = useRef(null);
 
     // Sync selectedProduct prop to form if it changes, primarily for read-only mode
     React.useEffect(() => {
         if (isOpen) {
-            setFormData(prev => ({ ...prev, productNameFallback: selectedProduct || "" }));
+            setFormData(prev => ({ ...prev, productNameFallback: selectedProduct || "", attachment: null }));
             setIsSubmitted(false);
             setErrors({});
+            setRecaptchaToken("");
+            if (recaptchaRef.current) recaptchaRef.current.reset();
+
+            // Check for cooldown on open
+            const lastSubmit = localStorage.getItem('venba_quote_last_submit');
+            if (lastSubmit) {
+                const timeElapsed = Math.floor((Date.now() - parseInt(lastSubmit)) / 1000);
+                if (timeElapsed < 30) {
+                    setCooldownTime(30 - timeElapsed);
+                }
+            }
         }
     }, [isOpen, selectedProduct]);
 
+    // Cooldown countdown timer
+    useEffect(() => {
+        let timer;
+        if (cooldownTime > 0) {
+            timer = setInterval(() => {
+                setCooldownTime(prev => prev - 1);
+            }, 1000);
+        }
+        return () => clearInterval(timer);
+    }, [cooldownTime]);
+
     const validate = () => {
         let newErrors = {};
+
+        const hasScriptTags = (str) => /<[^>]*>?/gm.test(str);
+
         if (!formData.name.trim()) newErrors.name = "Name is required";
+        else if (formData.name.trim().length > 50) newErrors.name = "Max 50 characters allowed";
+        else if (hasScriptTags(formData.name)) newErrors.name = "Invalid characters detected";
+
         if (!formData.mobile.trim()) newErrors.mobile = "Mobile number is required";
         else if (!/^\d{10}$/.test(formData.mobile.trim())) newErrors.mobile = "Invalid 10-digit number";
 
         if (!formData.email.trim()) newErrors.email = "Email is required";
         else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "Invalid email format";
+        else if (formData.email.trim().length > 100) newErrors.email = "Max 100 characters allowed";
+
+        if (formData.company && hasScriptTags(formData.company)) newErrors.company = "Invalid characters detected";
+        if (formData.message && hasScriptTags(formData.message)) newErrors.message = "Invalid characters detected";
 
         // Validate product name if user can type it
-        if (!isProductReadOnly && !formData.productNameFallback.trim()) {
-            newErrors.productNameFallback = "Product is required";
+        if (!isProductReadOnly) {
+            if (!formData.productNameFallback.trim()) {
+                newErrors.productNameFallback = "Product is required";
+            } else if (hasScriptTags(formData.productNameFallback)) {
+                newErrors.productNameFallback = "Invalid characters detected";
+            }
+        }
+
+        if (!recaptchaToken) {
+            newErrors.recaptcha = "Please complete the reCAPTCHA";
         }
 
         setErrors(newErrors);
@@ -46,8 +90,23 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
-        if (name === "attachment") {
-            setFormData(prev => ({ ...prev, attachment: files[0] }));
+        if (name === "attachment" && files && files.length > 0) {
+            const file = files[0];
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                setErrors(prev => ({ ...prev, attachment: "Invalid file type. Only JPG, PNG, WEBP allowed." }));
+                setFormData(prev => ({ ...prev, attachment: null }));
+                e.target.value = null;
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) { // 10MB
+                setErrors(prev => ({ ...prev, attachment: "File too large. Maximum size is 10MB." }));
+                setFormData(prev => ({ ...prev, attachment: null }));
+                e.target.value = null;
+                return;
+            }
+            setErrors(prev => ({ ...prev, attachment: "" }));
+            setFormData(prev => ({ ...prev, attachment: file }));
         } else {
             setFormData(prev => ({ ...prev, [name]: value }));
         }
@@ -58,6 +117,13 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (cooldownTime > 0) return;
+
+        // Honeypot check
+        const honey = new FormData(e.target).get("_honey");
+        if (honey) return; // Silent rejection for bots
+
         if (!validate()) return;
 
         setIsLoading(true);
@@ -77,11 +143,14 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
             submissionData.append("_template", "table");
             submissionData.append("_captcha", "false");
 
+            // ReCAPTCHA is validated on the client side to block the submit attempt.
+            // Since this is a static site to FormSubmit, we block it early here.
+
             if (formData.attachment) {
                 submissionData.append("attachment", formData.attachment);
             }
 
-            const response = await fetch("https://formsubmit.co/srid52863@gmail.com", {
+            const response = await fetch("https://formsubmit.co/getpack@venbapack.com", {
                 method: "POST",
                 body: submissionData,
                 headers: {
@@ -102,15 +171,25 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                     productNameFallback: ""
                 });
 
+                localStorage.setItem('venba_quote_last_submit', Date.now().toString());
+                setCooldownTime(30);
+
                 setTimeout(() => {
                     onClose();
                 }, 2000);
             }
         } catch (error) {
-            console.error("Submission error:", error);
-            setIsSubmitted(true);
+            console.error("Submission error suppressed for security reasons");
+            setErrors({ general: "Error sending request. Please try again later." });
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const onRecaptchaChange = (value) => {
+        setRecaptchaToken(value);
+        if (errors.recaptcha) {
+            setErrors(prev => ({ ...prev, recaptcha: "" }));
         }
     };
 
@@ -153,6 +232,9 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                     </div>
 
                                     <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">
+                                        {/* Honeypot */}
+                                        <input type="text" name="_honey" style={{ display: 'none' }} />
+
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             {/* Name */}
                                             <div className="space-y-1">
@@ -162,6 +244,8 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                     name="name"
                                                     value={formData.name}
                                                     onChange={handleChange}
+                                                    maxLength="50"
+                                                    disabled={isLoading || cooldownTime > 0}
                                                     placeholder="John Doe"
                                                     className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.name ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium`}
                                                 />
@@ -176,6 +260,8 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                     name="mobile"
                                                     value={formData.mobile}
                                                     onChange={handleChange}
+                                                    maxLength="10"
+                                                    disabled={isLoading || cooldownTime > 0}
                                                     placeholder="9876543210"
                                                     className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.mobile ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium`}
                                                 />
@@ -193,6 +279,8 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                     readOnly={isProductReadOnly}
                                                     value={isProductReadOnly ? selectedProduct : formData.productNameFallback}
                                                     onChange={!isProductReadOnly ? handleChange : undefined}
+                                                    maxLength="100"
+                                                    disabled={isLoading || cooldownTime > 0}
                                                     placeholder={!isProductReadOnly ? "Enter product name" : ""}
                                                     className={`w-full px-5 py-3.5 ${isProductReadOnly ? 'bg-slate-100 text-slate-500 cursor-not-allowed uppercase font-bold' : 'bg-slate-50 text-slate-800 font-medium'} border ${errors.productNameFallback ? 'border-red-300' : 'border-slate-200'} rounded-2xl transition-all`}
                                                 />
@@ -207,9 +295,12 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                     name="company"
                                                     value={formData.company}
                                                     onChange={handleChange}
+                                                    maxLength="100"
+                                                    disabled={isLoading || cooldownTime > 0}
                                                     placeholder="Indus Ltd."
-                                                    className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium"
+                                                    className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.company ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium`}
                                                 />
+                                                {errors.company && <p className="text-red-500 text-[10px] uppercase font-bold tracking-wider ml-1">{errors.company}</p>}
                                             </div>
                                         </div>
 
@@ -221,6 +312,8 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                 name="email"
                                                 value={formData.email}
                                                 onChange={handleChange}
+                                                maxLength="100"
+                                                disabled={isLoading || cooldownTime > 0}
                                                 placeholder="your@email.com"
                                                 className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.email ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium`}
                                             />
@@ -234,6 +327,7 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                 name="quantity"
                                                 value={formData.quantity}
                                                 onChange={handleChange}
+                                                disabled={isLoading || cooldownTime > 0}
                                                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium appearance-none cursor-pointer"
                                             >
                                                 <option value="100-500">100 - 500 units</option>
@@ -252,10 +346,13 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                 name="message"
                                                 value={formData.message}
                                                 onChange={handleChange}
+                                                maxLength="500"
                                                 rows="3"
+                                                disabled={isLoading || cooldownTime > 0}
                                                 placeholder="Any specific requirements or dimensions?"
-                                                className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium resize-none"
+                                                className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.message ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium resize-none`}
                                             ></textarea>
+                                            {errors.message && <p className="text-red-500 text-[10px] uppercase font-bold tracking-wider ml-1">{errors.message}</p>}
                                         </div>
 
                                         {/* Pictures (Optional) */}
@@ -266,20 +363,44 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                                     type="file"
                                                     name="attachment"
                                                     onChange={handleChange}
-                                                    accept="image/*"
-                                                    className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-black file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer"
+                                                    accept="image/jpeg, image/png, image/webp"
+                                                    disabled={isLoading || cooldownTime > 0}
+                                                    className={`w-full px-5 py-3.5 bg-slate-50 border ${errors.attachment ? 'border-red-300' : 'border-slate-100'} rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-slate-800 font-medium file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-black file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100 cursor-pointer`}
                                                 />
                                             </div>
-                                            <p className="text-[10px] text-slate-400 font-medium ml-1">Max 10MB. Formats: JPG, PNG, WEBP.</p>
+                                            {errors.attachment ? (
+                                                <p className="text-red-500 text-[10px] uppercase font-bold tracking-wider ml-1">{errors.attachment}</p>
+                                            ) : (
+                                                <p className="text-[10px] text-slate-400 font-medium ml-1">Max 10MB. Formats: JPG, PNG, WEBP.</p>
+                                            )}
                                         </div>
+
+                                        {/* Anti-spam reCAPTCHA */}
+                                        <div className="pt-2">
+                                            <ReCAPTCHA
+                                                ref={recaptchaRef}
+                                                sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" // Google reCAPTCHA v2 Test Key
+                                                onChange={onRecaptchaChange}
+                                                theme="light"
+                                            />
+                                            {errors.recaptcha && <p className="text-red-500 text-[10px] uppercase font-bold tracking-wider ml-1 mt-1">{errors.recaptcha}</p>}
+                                        </div>
+
+                                        {errors.general && (
+                                            <div className="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-sm font-medium text-center">
+                                                {errors.general}
+                                            </div>
+                                        )}
 
                                         <button
                                             type="submit"
-                                            disabled={isLoading}
+                                            disabled={isLoading || cooldownTime > 0}
                                             className="w-full py-4 bg-[#00008B] text-white rounded-[999px] font-bold text-lg hover:bg-blue-700 transition-all duration-300 shadow-xl shadow-blue-900/10 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed group"
                                         >
                                             {isLoading ? (
                                                 <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                                            ) : cooldownTime > 0 ? (
+                                                <>Wait {cooldownTime}s</>
                                             ) : (
                                                 <>Send Request</>
                                             )}
@@ -294,7 +415,7 @@ const QuoteModal = ({ isOpen, onClose, selectedProduct = "", isProductReadOnly =
                                 >
                                     <div className="mb-6">
                                         <img
-                                            src="/VenbaPack_MainLogo.png"
+                                            src="/assets/VenbaPack_MainLogo.png"
                                             alt="VenbaPack Logo"
                                             className="h-16 w-auto object-contain brightness-105"
                                         />

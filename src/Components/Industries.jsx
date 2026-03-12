@@ -4,14 +4,14 @@ import { useLocation, Link } from 'react-router-dom';
 import QuoteModal from './QuoteModal';
 
 // Asset Imports
-import TextileImg from '../assets/Textileindustrty.jpg';
-import AgriImg from '../assets/Agri_industry.jpg';
-import FMCGImg from '../assets/FMCG.jpg';
-import FMDGImg from '../assets/FMDG.jpg';
-import ElectricalImg from '../assets/Electronics .jpg';
-import GarmentSmallImg from '../assets/textileandgarment.png';
-import FMDGMachineImg from '../assets/fmdgmachine.png';
-import ElectricalPackageImg from '../assets/electricalpackage.png';
+const TextileImg = '/assets/Textileindustrty.jpg';
+const AgriImg = '/assets/Agri_industry.jpg';
+const FMCGImg = '/assets/FMCG.jpg';
+const FMDGImg = '/assets/FMDG.jpg';
+const ElectricalImg = '/assets/Electronics .jpg';
+const GarmentSmallImg = '/assets/textileandgarment.png';
+const FMDGMachineImg = '/assets/fmdgmachine.png';
+const ElectricalPackageImg = '/assets/electricalpackage.png';
 
 const industries = [
     {
@@ -165,7 +165,7 @@ const Industries = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                            className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12 lg:gap-20 bg-white p-8 md:p-12 lg:p-16 rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border border-slate-100 relative group overflow-hidden`}
+                            className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12 lg:gap-20 bg-white p-8 md:p-12 lg:p-16 rounded-[48px] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border border-slate-100 relative group overflow-hidden scroll-mt-24 md:scroll-mt-32`}
                         >
                             {/* Background Decorative Element */}
                             <div className={`absolute top-0 ${isEven ? 'right-0' : 'left-0'} w-1/2 h-full bg-slate-50 opacity-50 -z-0 pointer-events-none`} />

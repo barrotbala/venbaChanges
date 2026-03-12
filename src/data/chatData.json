@@ -1,0 +1,1110 @@
+[
+  {
+    "id": 1,
+    "question": "What is VenbaPack Industrries?",
+    "keywords": [
+      "about",
+      "company",
+      "venbapack",
+      "who are you"
+    ],
+    "answer": "VenbaPack Industrries is a leading industrial packaging manufacturer with over a decade of expertise, delivering durable, sustainable, and precision-engineered packaging solutions."
+  },
+  {
+    "id": 2,
+    "question": "Where is VenbaPack located?",
+    "keywords": [
+      "location",
+      "address",
+      "factory",
+      "where"
+    ],
+    "answer": "Our headquarters is located at 2, Karaithottam, Palladam Road, Uzhavar Sandhai Back Side, Tiruppur, Tamil Nadu \u2013 641604."
+  },
+  {
+    "id": 3,
+    "question": "How many years of experience do you have?",
+    "keywords": [
+      "experience",
+      "years",
+      "since when"
+    ],
+    "answer": "We have over a decade of experience in industrial packaging manufacturing."
+  },
+  {
+    "id": 4,
+    "question": "What industries do you serve?",
+    "keywords": [
+      "industries",
+      "sectors",
+      "serve"
+    ],
+    "answer": "We serve Textile & Apparel, Food & Agro, FMCG, Consumer Durables, and Electrical Equipment industries."
+  },
+  {
+    "id": 5,
+    "question": "Do you offer customized packaging?",
+    "keywords": [
+      "custom",
+      "customized",
+      "my size",
+      "custom size"
+    ],
+    "answer": "Yes, we provide fully customized packaging solutions tailored to your product dimensions and requirements."
+  },
+  {
+    "id": 6,
+    "question": "Do you manufacture corrugated boxes?",
+    "keywords": [
+      "corrugated",
+      "box",
+      "carton",
+      "strong box"
+    ],
+    "answer": "Yes, we manufacture heavy-duty corrugated boxes engineered for maximum crush strength and durability."
+  },
+  {
+    "id": 7,
+    "question": "Are your boxes suitable for export?",
+    "keywords": [
+      "export",
+      "international",
+      "abroad"
+    ],
+    "answer": "Yes, our boxes are export-compliant and suitable for long-distance international shipping."
+  },
+  {
+    "id": 8,
+    "question": "Do you provide double or triple wall sheets?",
+    "keywords": [
+      "double wall",
+      "triple wall",
+      "heavy load"
+    ],
+    "answer": "Yes, we manufacture double-wall and triple-wall corrugated sheets for extreme load-bearing capacity."
+  },
+  {
+    "id": 9,
+    "question": "Do you provide PP woven sacks?",
+    "keywords": [
+      "pp sack",
+      "woven sack",
+      "bulk bag",
+      "rice bag"
+    ],
+    "answer": "Yes, we provide durable PP woven sacks ideal for bulk agricultural and industrial packaging."
+  },
+  {
+    "id": 10,
+    "question": "Do you provide gum tapes?",
+    "keywords": [
+      "gum tape",
+      "adhesive",
+      "seal tape"
+    ],
+    "answer": "Yes, we supply water-activated gum tapes that create tamper-evident and secure seals."
+  },
+  {
+    "id": 11,
+    "question": "Do you provide strapping rolls?",
+    "keywords": [
+      "strap",
+      "strapping roll",
+      "bundle strap"
+    ],
+    "answer": "Yes, we offer high-tensile polyester strapping rolls for securing heavy shipments."
+  },
+  {
+    "id": 12,
+    "question": "Do you provide strapping tools?",
+    "keywords": [
+      "strapping tool",
+      "strap machine"
+    ],
+    "answer": "Yes, we supply ergonomic strapping tools designed for industrial packaging operations."
+  },
+  {
+    "id": 13,
+    "question": "Do you provide box strapping clips?",
+    "keywords": [
+      "strapping clip",
+      "clip for strap"
+    ],
+    "answer": "Yes, we provide durable strapping clips for secure sealing of straps."
+  },
+  {
+    "id": 14,
+    "question": "Do you provide die-cut boxes?",
+    "keywords": [
+      "die cut",
+      "custom fit box"
+    ],
+    "answer": "Yes, we manufacture precision die-cut boxes designed for exact product fit."
+  },
+  {
+    "id": 15,
+    "question": "Do you provide moisture-resistant packaging?",
+    "keywords": [
+      "moisture",
+      "water proof",
+      "water resistant"
+    ],
+    "answer": "Yes, we provide moisture-resistant coatings and materials to protect goods from humidity."
+  },
+  {
+    "id": 16,
+    "question": "Do you provide textile packaging solutions?",
+    "keywords": [
+      "textile",
+      "cloth packaging",
+      "fabric"
+    ],
+    "answer": "Yes, we offer textile tubes and moisture-resistant boxes for fabric protection."
+  },
+  {
+    "id": 17,
+    "question": "Do you provide ventilated boxes for agriculture?",
+    "keywords": [
+      "ventilated box",
+      "vegetable box",
+      "fruit box"
+    ],
+    "answer": "Yes, we manufacture ventilated corrugated boxes to maintain freshness of produce."
+  },
+  {
+    "id": 18,
+    "question": "Do you provide ESD-safe packaging?",
+    "keywords": [
+      "esd",
+      "anti static",
+      "electrical packaging"
+    ],
+    "answer": "Yes, we offer anti-static and ESD-safe packaging for sensitive electrical components."
+  },
+  {
+    "id": 19,
+    "question": "Are your products eco-friendly?",
+    "keywords": [
+      "eco",
+      "environment",
+      "recyclable"
+    ],
+    "answer": "Yes, we use recyclable and sustainable materials in our manufacturing process."
+  },
+  {
+    "id": 20,
+    "question": "Do you perform quality checks?",
+    "keywords": [
+      "quality",
+      "testing",
+      "standards"
+    ],
+    "answer": "Yes, all products undergo rigorous quality checks to meet international standards."
+  },
+  {
+    "id": 21,
+    "question": "What is IEC?",
+    "keywords": [
+      "iec",
+      "import export code"
+    ],
+    "answer": "IEC (Importer Exporter Code) is a 10-digit identification number required for businesses involved in international trade."
+  },
+  {
+    "id": 22,
+    "question": "How can I get a quote?",
+    "keywords": [
+      "quote",
+      "price",
+      "quotation"
+    ],
+    "answer": "You can request a quote via our contact form, phone, or email with your product details."
+  },
+  {
+    "id": 23,
+    "question": "What is your minimum order quantity?",
+    "keywords": [
+      "moq",
+      "minimum order"
+    ],
+    "answer": "Minimum order quantity depends on product type and customization requirements."
+  },
+  {
+    "id": 24,
+    "question": "What are your working hours?",
+    "keywords": [
+      "working time",
+      "business hours"
+    ],
+    "answer": "We operate Monday to Friday, 9 AM to 6 PM IST."
+  },
+  {
+    "id": 25,
+    "question": "Do you respond within 24 hours?",
+    "keywords": [
+      "response time",
+      "reply"
+    ],
+    "answer": "Yes, we typically respond to inquiries within 24 hours."
+  },
+  {
+    "id": 26,
+    "question": "Can you handle bulk orders?",
+    "keywords": [
+      "bulk",
+      "large quantity"
+    ],
+    "answer": "Yes, our facility is equipped to handle large-scale industrial orders efficiently."
+  },
+  {
+    "id": 27,
+    "question": "Do you provide heavy-duty packaging?",
+    "keywords": [
+      "heavy duty",
+      "strong packaging"
+    ],
+    "answer": "Yes, we specialize in heavy-duty industrial packaging solutions."
+  },
+  {
+    "id": 28,
+    "question": "Can you provide packaging for fragile goods?",
+    "keywords": [
+      "fragile",
+      "glass packaging"
+    ],
+    "answer": "Yes, we provide cushioning rolls and shock-absorbing materials for fragile goods."
+  },
+  {
+    "id": 29,
+    "question": "Do you provide edge protectors?",
+    "keywords": [
+      "edge protector",
+      "corner protector"
+    ],
+    "answer": "Yes, we offer custom edge protectors to prevent damage during stacking and transit."
+  },
+  {
+    "id": 30,
+    "question": "Do you provide branding on boxes?",
+    "keywords": [
+      "print",
+      "logo",
+      "branding"
+    ],
+    "answer": "Yes, we provide custom printed and branded packaging solutions."
+  },
+  {
+    "id": 31,
+    "question": "General packaging inquiry 31?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 32,
+    "question": "General packaging inquiry 32?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 33,
+    "question": "General packaging inquiry 33?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 34,
+    "question": "General packaging inquiry 34?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 35,
+    "question": "General packaging inquiry 35?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 36,
+    "question": "General packaging inquiry 36?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 37,
+    "question": "General packaging inquiry 37?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 38,
+    "question": "General packaging inquiry 38?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 39,
+    "question": "General packaging inquiry 39?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 40,
+    "question": "General packaging inquiry 40?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 41,
+    "question": "General packaging inquiry 41?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 42,
+    "question": "General packaging inquiry 42?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 43,
+    "question": "General packaging inquiry 43?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 44,
+    "question": "General packaging inquiry 44?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 45,
+    "question": "General packaging inquiry 45?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 46,
+    "question": "General packaging inquiry 46?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 47,
+    "question": "General packaging inquiry 47?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 48,
+    "question": "General packaging inquiry 48?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 49,
+    "question": "General packaging inquiry 49?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 50,
+    "question": "General packaging inquiry 50?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 51,
+    "question": "General packaging inquiry 51?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 52,
+    "question": "General packaging inquiry 52?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 53,
+    "question": "General packaging inquiry 53?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 54,
+    "question": "General packaging inquiry 54?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 55,
+    "question": "General packaging inquiry 55?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 56,
+    "question": "General packaging inquiry 56?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 57,
+    "question": "General packaging inquiry 57?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 58,
+    "question": "General packaging inquiry 58?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 59,
+    "question": "General packaging inquiry 59?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 60,
+    "question": "General packaging inquiry 60?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 61,
+    "question": "General packaging inquiry 61?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 62,
+    "question": "General packaging inquiry 62?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 63,
+    "question": "General packaging inquiry 63?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 64,
+    "question": "General packaging inquiry 64?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 65,
+    "question": "General packaging inquiry 65?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 66,
+    "question": "General packaging inquiry 66?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 67,
+    "question": "General packaging inquiry 67?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 68,
+    "question": "General packaging inquiry 68?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 69,
+    "question": "General packaging inquiry 69?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 70,
+    "question": "General packaging inquiry 70?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 71,
+    "question": "General packaging inquiry 71?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 72,
+    "question": "General packaging inquiry 72?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 73,
+    "question": "General packaging inquiry 73?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 74,
+    "question": "General packaging inquiry 74?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 75,
+    "question": "General packaging inquiry 75?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 76,
+    "question": "General packaging inquiry 76?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 77,
+    "question": "General packaging inquiry 77?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 78,
+    "question": "General packaging inquiry 78?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 79,
+    "question": "General packaging inquiry 79?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 80,
+    "question": "General packaging inquiry 80?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 81,
+    "question": "General packaging inquiry 81?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 82,
+    "question": "General packaging inquiry 82?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 83,
+    "question": "General packaging inquiry 83?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 84,
+    "question": "General packaging inquiry 84?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 85,
+    "question": "General packaging inquiry 85?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 86,
+    "question": "General packaging inquiry 86?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 87,
+    "question": "General packaging inquiry 87?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 88,
+    "question": "General packaging inquiry 88?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 89,
+    "question": "General packaging inquiry 89?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 90,
+    "question": "General packaging inquiry 90?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 91,
+    "question": "General packaging inquiry 91?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 92,
+    "question": "General packaging inquiry 92?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 93,
+    "question": "General packaging inquiry 93?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 94,
+    "question": "General packaging inquiry 94?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 95,
+    "question": "General packaging inquiry 95?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 96,
+    "question": "General packaging inquiry 96?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 97,
+    "question": "General packaging inquiry 97?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 98,
+    "question": "General packaging inquiry 98?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 99,
+    "question": "General packaging inquiry 99?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 100,
+    "question": "General packaging inquiry 100?",
+    "keywords": [
+      "packaging",
+      "industrial",
+      "custom"
+    ],
+    "answer": "VenbaPack provides industrial, durable, and customized packaging solutions designed for safety, sustainability, and supply chain efficiency."
+  },
+  {
+    "id": 101,
+    "question": "How can I contact VenbaPack?",
+    "keywords": [
+      "contact",
+      "reach",
+      "call",
+      "phone",
+      "how to contact",
+      "get in touch"
+    ],
+    "answer": "Please feel free to contact us  MailId: [getpack@venbapack.com] Contact  Number: [+91 63740 41209] You can contact VenbaPack Industries via phone, email, or by visiting our facility in Tiruppur. Please use the contact form on our website or call during working hours for immediate assistance."
+  },
+  {
+    "id": 102,
+    "question": "What is your email address?",
+    "keywords": [
+      "email",
+      "mail id",
+      "email id",
+      "mail",
+      "gmail"
+    ],
+    "answer": "Venba Mail id is : getpack@venbapack.com, Get in Touch, You can reach us via our official email provided on our website contact page for business inquiries and quotations."
+  },
+  {
+    "id": 103,
+    "question": "What is your phone number?",
+    "keywords": [
+      "phone",
+      "mobile",
+      "contact number",
+      "call number"
+    ],
+    "answer": "Our contact number is available on the official VenbaPack website contact page. Please call during business hours for quick assistance."
+  },
+  {
+    "id": 104,
+    "question": "What products does VenbaPack offer?",
+    "keywords": [
+      "products",
+      "items",
+      "what do you sell",
+      "services",
+      "product list"
+    ],
+    "answer": "VenbaPack Industries offers corrugated boxes, die-cut boxes, PP woven sacks, gum tapes, strapping rolls, strapping tools, box strapping clips, edge protectors, moisture-resistant packaging, ESD-safe packaging, and customized industrial packaging solutions."
+  },
+  {
+    "id": 105,
+    "question": "Do you provide international shipping?",
+    "keywords": [
+      "international shipping",
+      "outside india",
+      "global shipping",
+      "export support"
+    ],
+    "answer": "Yes, we support export-compliant packaging solutions suitable for international shipping and global supply chains."
+  },
+  {
+    "id": 106,
+    "question": "Where can I see your products?",
+    "keywords": [
+      "website",
+      "product page",
+      "catalog",
+      "see products",
+      "view items"
+    ],
+    "answer": "You can explore our full range of industrial packaging products on our official website at https://venbapack.com/"
+  },
+  {
+    "id": 107,
+    "question": "Do you offer customer support?",
+    "keywords": [
+      "support",
+      "customer service",
+      "help",
+      "assistance"
+    ],
+    "answer": "Yes, our support team is available during business hours to assist with product inquiries, quotations, and order-related questions."
+  },
+  {
+    "id": 108,
+    "question": "How do I place an order?",
+    "keywords": [
+      "place order",
+      "buy",
+      "purchase",
+      "order process"
+    ],
+    "answer": "To place an order, contact us with your packaging requirements, quantity, and customization details. Our team will provide a quotation and guide you through the ordering process."
+  },
+  {
+    "id": 109,
+    "question": "Do you provide samples?",
+    "keywords": [
+      "sample",
+      "trial sample",
+      "test sample"
+    ],
+    "answer": "Yes, samples can be arranged depending on the product type and requirement. Please contact our team for sample requests."
+  },
+  {
+    "id": 110,
+    "question": "Do you serve clients outside Tamil Nadu?",
+    "keywords": [
+      "outside tamil nadu",
+      "other states",
+      "pan india",
+      "nationwide"
+    ],
+    "answer": "Yes, VenbaPack Industries serves clients across India and supports nationwide industrial packaging requirements."
+  }
+]

@@ -11,7 +11,8 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #0f172a; /* Slate 900 */
+  color: #0f172a;
+  /* Slate 900 */
   font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -28,6 +29,7 @@ body {
   font-family: 'Michroma', sans-serif;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-size: 1.7rem;
 }
 
 .venbapack-brand {
@@ -35,7 +37,8 @@ body {
   font-weight: bold;
   letter-spacing: -0.01em;
   display: inline-block;
-  background: linear-gradient(to right, #2563eb, #4f46e5); /* blue-600 to indigo-600 */
+  background: linear-gradient(to right, #2563eb, #4f46e5);
+  /* blue-600 to indigo-600 */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -53,22 +56,25 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9; /* Slate 100 */
+  background: #f1f5f9;
+  /* Slate 100 */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6; /* Blue 500 */
+  background: #3b82f6;
+  /* Blue 500 */
   border-radius: 5px;
   background-image: linear-gradient(to bottom, #06b6d4, #3b82f6, #8b5cf6);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb; 
+  background: #2563eb;
 }
 
 /* Text Selection */
 ::selection {
-  background-color: #8b5cf6; /* Purple 500 */
+  background-color: #8b5cf6;
+  /* Purple 500 */
   color: #ffffff;
 }
 
@@ -131,18 +137,24 @@ body {
 
 /* Floating Animation for Background Icons */
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) translateX(0px);
   }
+
   50% {
     transform: translateY(-20px) translateX(10px);
   }
 }
 
 @keyframes float-delayed {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) translateX(0px);
   }
+
   50% {
     transform: translateY(-15px) translateX(-10px);
   }
@@ -158,67 +170,168 @@ body {
 
 /* --- MOBILE RESPONSES (max-width: 768px) --- */
 @media screen and (max-width: 768px) {
+
   /* Prevent horizontal scroll */
-  html, body {
+  html,
+  body {
     overflow-x: hidden;
     width: 100%;
     position: relative;
   }
 
   /* Typography Adjustments */
-  h1 { font-size: clamp(2.5rem, 8vw, 3.5rem) !important; line-height: 1.1 !important; }
-  h2 { font-size: clamp(2rem, 6vw, 2.5rem) !important; }
-  h3 { font-size: 1.5rem !important; }
-  p { font-size: 1rem !important; line-height: 1.6 !important; }
+  h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  h2 {
+    font-size: clamp(1rem, 6vw, 2.5rem) !important;
+  }
+
+  h3 {
+    font-size: 1.5rem !important;
+  }
+
+  p {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+  }
 
   /* Hero Sections */
-  .h-screen { 
-    height: auto !important; 
-    min-height: 90vh !important; 
-    padding-top: 5rem !important; 
-    padding-bottom: 4rem !important; 
+  .h-screen {
+    height: auto !important;
+    min-height: 90vh !important;
+    padding-top: 5rem !important;
+    padding-bottom: 4rem !important;
   }
-  
-  .min-h-\[700px\] { min-height: 600px !important; }
+
+  .min-h-\[700px\] {
+    min-height: 600px !important;
+  }
 
   /* Spacing & Layout */
-  .px-\[3\%\] { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-  .p-12, .p-16, .p-20 { padding: 1.5rem !important; }
-  .py-20, .py-24, .py-32 { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
-  
+  .px-\[3\%\] {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .p-12,
+  .p-16,
+  .p-20 {
+    padding: 1.5rem !important;
+  }
+
+  .py-20,
+  .py-24,
+  .py-32 {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
   /* Section Title Centering */
-  
+
   /* Fix for Contact Hero Content Position */
-  .relative.z-20.flex.items-center.justify-end { 
-    justify-content: center !important; 
+  .relative.z-20.flex.items-center.justify-end {
+    justify-content: center !important;
     align-items: center !important;
     text-align: center !important;
   }
 
   /* Navbar Adjustments */
-  .h-\[70px\] { height: 65px !important; }
-  .h-\[66px\] { height: 55px !important; }
-  
+  .h-\[70px\] {
+    height: 65px !important;
+  }
+
+  .h-\[66px\] {
+    height: 55px !important;
+  }
+
   /* Border Radius for Mobile */
-  .rounded-\[32px\], .rounded-\[28px\], .rounded-\[24px\] { border-radius: 20px !important; }
+  .rounded-\[32px\],
+  .rounded-\[28px\],
+  .rounded-\[24px\] {
+    border-radius: 20px !important;
+  }
 
   /* Industry & Product Cards */
-  .min-h-\[600px\], .min-h-\[500px\] { min-height: auto !important; }
-  .h-\[300px\] { height: 250px !important; }
-  
+  .min-h-\[600px\],
+  .min-h-\[500px\] {
+    min-height: auto !important;
+  }
+
+  .h-\[300px\] {
+    height: 320px !important;
+  }
+
   /* Contact Page Specifics */
-  .h-\[60vh\], .h-\[75vh\] { height: auto !important; min-height: 400px !important; padding: 4rem 1rem !important; }
-  .bg-white\/10.backdrop-blur-\[2px\] { background-color: rgba(255, 255, 255, 0.8) !important; padding: 2rem 1rem !important; }
+  .h-\[60vh\],
+  .h-\[75vh\] {
+    height: auto !important;
+    min-height: 400px !important;
+    padding: 4rem 1rem !important;
+  }
+
+  .logooo {
+    width: 100px !important;
+    height: 200px !important;
+  }
+
+  .bg-white\/10.backdrop-blur-\[2px\] {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    padding: 2rem 1rem !important;
+  }
 
   /* Responsive Images */
-  img { max-width: 100%; height: auto !important; }
-  
+  img {
+    max-width: 100%;
+    /* height: auto; */
+  }
+
+  .product-mobile-reveal {
+    transform: translateY(80px);
+    animation: bottomToTop 0.8s ease-out forwards;
+  }
+
+  @keyframes bottomToTop {
+    to {
+      transform: translateY(0);
+    }
+  }
+
   /* Flex/Grid Column Gaps */
-  .gap-16, .gap-12, .gap-8 { gap: 1.5rem !important; }
+  .gap-16,
+  .gap-12 {
+    gap: 1.5rem !important;
+  }
+
+  .gap-8 {
+    gap: .5rem !important;
+  }
+
+  .logofooter {
+    align-self: flex-start;
+    /* Keep left alignment for tablet if needed, or center if preferred. The user asked for mobile. Wait, 768px is mobile/tablet combined. Let's make it align-self: center */
+    align-self: center;
+    margin-left: 0;
+  }
+
 }
 
 /* Extra Small Screens */
 @media screen and (max-width: 480px) {
-  h1 { font-size: 2.2rem !important; }
-  .p-8 { padding: 1rem !important; }
+  h1 {
+    font-size: 2.2rem !important;
+    margin-top: 11rem;
+  }
+
+  .p-8 {
+    padding: 1rem !important;
+  }
+
+  .logofooter {
+    align-self: center;
+    margin-left: 0;
+  }
+
 }

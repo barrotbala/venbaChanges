@@ -2,9 +2,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ChevronRight, ChevronLeft, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
-import CorrugatedImg from '../assets/corrugated.jpg';
-import WhatWeDoBg from '../assets/Quality3d.jpg';
-import AboutPremiumImg from '../assets/about_premium.png';
+const CorrugatedImg = '/assets/corrugated.jpg';
+const WhatWeDoBg = '/assets/Quality3d.jpg';
+const AboutPremiumImg = '/assets/about_premium.png';
 import QuoteModal from './QuoteModal';
 
 const About = () => {
@@ -116,16 +116,18 @@ const About = () => {
     <div className="bg-white min-h-screen text-slate-900 pb-12 font-sans">
 
       {/* HERO BANNER - TOP CONTAINER (AMALAN STYLE) */}
-      <section className="relative w-full h-[70vh] md:h-[75vh] lg:h-[80vh] flex items-center justify-center overflow-hidden">
-        {/* Full-Screen Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={AboutPremiumImg}
-            alt="VenbaPack Global Packaging Solutions"
-            className="w-full h-full object-cover"
-          />
-          {/* Dark Overlay for Text Readability */}
-          <div className="absolute inset-0 bg-black/35" />
+      <section className="relative w-full h-[70vh] sm:h-[70vh] md:h-[75vh] lg:h-[80vh] flex items-center justify-center overflow-hidden">
+        {/* Responsive Background Wrapper */}
+        <div
+          className="absolute inset-0 w-full h-full z-0 pointer-events-none"
+          style={{
+            backgroundImage: `url(${AboutPremiumImg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        >
+          {/* Dark Overlay for Text Readability - Hidden on Mobile */}
+          <div className="absolute inset-0 bg-black/40 hidden md:block" />
         </div>
 
         {/* Centered Content */}
@@ -133,7 +135,7 @@ const About = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 text-center px-4"
+          className="relative z-10 text-center px-4 pt-0"
         >
           {/* Optional Small Text Above Title */}
           <p className="text-[#1E73FF] text-sm md:text-base font-semibold tracking-[1px] mb-4 uppercase">
@@ -163,9 +165,10 @@ const About = () => {
             className="bg-gradient-to-br from-[#F5F7FA] to-[#E8EDF2] rounded-[24px] p-12 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
           >
             {/* Heading */}
-            <h2 className="text-[32px] md:text-[40px] font-bold text-[#0B1220] mb-8 text-center">
-              About <span className="venbapack-brand">VenbaPack Industrries</span>
+            <h2 className="text-[32px] md:text-[40px] font-black text-slate-900 mb-8 text-center tracking-wide uppercase font-premium">
+              ABOUT <span className="text-blue-700">VenbaPack Industrries</span>
             </h2>
+            {/* Paragraphs */}
 
             {/* Description Text */}
             <div className="space-y-6 text-[#4A5568] text-[18.5px] md:text-[18px] leading-[1.8] max-w-full mx-auto">
@@ -230,9 +233,9 @@ const About = () => {
                   <div className="flex justify-start mb-6">
                     <div className="w-[60px] h-[60px] rounded-full bg-gradient-to-br from-[#1A73E8] to-[#4A9FF5] flex items-center justify-center shadow-lg">
                       <img
-                        src="/VenbaPack_MainLogo.png"
+                        src="/assets/VenbaPack_MainLogo.png"
                         alt="VenbaPack Vision"
-                        className="w-[35px] h-[35px] object-contain brightness-0 invert"
+                        className="w-[35px] h-[35px] object-contain brightness-0 invert "
                       />
                     </div>
                   </div>
@@ -257,7 +260,7 @@ const About = () => {
                   <div className="flex justify-start mb-6">
                     <div className="w-[60px] h-[60px] rounded-full bg-gradient-to-br from-[#E91E63] to-[#9C27B0] flex items-center justify-center shadow-lg">
                       <img
-                        src="/VenbaPack_MainLogo.png"
+                        src="/assets/VenbaPack_MainLogo.png"
                         alt="VenbaPack Mission"
                         className="w-[35px] h-[35px] object-contain brightness-0 invert"
                       />
@@ -284,9 +287,9 @@ const About = () => {
                   <div className="flex justify-start mb-6">
                     <div className="w-[60px] h-[60px] rounded-full bg-gradient-to-br from-[#1A73E8] to-[#4A9FF5] flex items-center justify-center shadow-lg">
                       <img
-                        src="/VenbaPack_MainLogo.png"
+                        src="/assets/VenbaPack_MainLogo.png"
                         alt="VenbaPack Core Values"
-                        className="w-[35px] h-[35px] object-contain brightness-0 invert"
+                        className="w-[35px] h-[35px] object-contain brightness-0 invert "
                       />
                     </div>
                   </div>
@@ -309,41 +312,41 @@ const About = () => {
         <div className="max-w-[1320px] mx-auto px-6 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
 
-            {/* Left Side: Warehouse Image */}
+            {/* Left Side: Warehouse Image (Moved below text on mobile) */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="w-full flex items-center justify-center"
+              className="w-full flex items-center justify-center mb-2 md:mb-0 order-1 lg:order-1 mt-8 lg:mt-0"
             >
-              <div className="relative w-full max-w-[480px]">
-                <div className="relative aspect-[3/4] rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)] border-4 border-white">
+              <div className="relative w-[85%] sm:w-[70%] md:w-full max-w-[480px] mx-auto">
+                <div className="relative aspect-square md:aspect-[3/4] rounded-[24px] md:rounded-[32px] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)] border-4 border-white">
                   <img
                     src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80"
                     alt="Modern Warehouse Logistics"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full !h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/5 to-transparent" />
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Side: Content */}
+            {/* Right Side: Content (Moved above image on mobile) */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="w-full"
+              className="w-full text-center md:text-left order-2 lg:order-2"
             >
               {/* Subtitle */}
-              <span className="text-blue-600 font-bold text-base md:text-lg tracking-[0.25em] uppercase mb-6 block font-industrial">
+              <span className="text-blue-600 font-bold text-xl md:text-lg tracking-[0.2em] md:tracking-[0.25em] uppercase mb-4 md:mb-6 block font-industrial">
                 WHY CHOOSE US
               </span>
 
               {/* Main Heading */}
-              <h2 className="text-4xl md:text-5xl font-black text-[#0B1633] mb-6 tracking-tight leading-[1.1]">
+              <h2 className="text-5xl md:text-5xl font-black text-[#0B1633] mb-6 tracking-tight leading-[1.1]">
                 Complete Packaging & <br className="hidden md:block" />Logistics Solutions
               </h2>
 
@@ -422,7 +425,7 @@ const About = () => {
             <div className="order-first lg:order-none flex justify-center">
               <div className="w-full max-w-[450px] aspect-square rounded-[40px] overflow-hidden shadow-2xl relative group">
                 <img
-                  src="/custoemr review .jpg"
+                  src="/assets/custoemr review .jpg"
                   alt="Feedback Center"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -507,6 +510,8 @@ const About = () => {
       <QuoteModal
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
+        selectedProduct=""
+        isProductReadOnly={false}
       />
     </div>
   );

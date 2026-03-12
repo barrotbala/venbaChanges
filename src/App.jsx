@@ -8,6 +8,7 @@ import Industries from './Components/Industries';
 import Products from './Components/Products';
 import Contact from './Components/Contact';
 import ScrollToHash from './Components/ScrollToHash';
+import Chatbot from './Components/Chatbot';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <Chatbot />
       </div>
     </Router>
   );
